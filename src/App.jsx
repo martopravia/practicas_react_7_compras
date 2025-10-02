@@ -32,6 +32,11 @@ function App() {
         .filter((item) => item.quantity > 0)
     );
   };
+
+  const totalPrice = itemInCart.reduce(
+    (total, item) => total + item.unitPrice * item.quantity,
+    0
+  );
   return (
     <>
       <div className="container ">
@@ -47,6 +52,20 @@ function App() {
             {itemInCart.map((item, index) => (
               <Cart key={index} item={item} clickToDelete={removeFromCart} />
             ))}
+            {totalPrice > 0 ? (
+              <div className="list-group flex-column mt-3">
+                <a
+                  href="#"
+                  className="list-group-item list-group-item-action w-75"
+                >
+                  <strong>Total a pagar: </strong>$ {totalPrice.toFixed(2)}
+                </a>
+              </div>
+            ) : (
+              <div className="list-group flex-column">
+                <p>No hay productos en el carrito</p>
+              </div>
+            )}
           </div>
         </div>
       </div>
